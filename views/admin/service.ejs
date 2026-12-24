@@ -1,0 +1,11 @@
+<%- include('_top') %>
+<form class="box slim" method="post"><%- include('_csrf') %><div class="f2">
+<label>Name<input name="title" value="<%= s.title %>" required maxlength="80"></label><label>Icon<select name="icon"><% u.SERVICE_ICONS.forEach((k) => { %><option <%= k === s.icon ? 'selected' : '' %>><%= k %></option><% }) %></select></label>
+<label class="wide">Chhota description<input name="short" value="<%= s.short %>" maxlength="200"></label><label class="wide">Poora description<textarea name="description" rows="4"><%= s.description %></textarea></label>
+<label class="wide">Kya shaamil hai (har line me ek)<textarea name="includes" rows="8"><%= s.includes %></textarea></label>
+<label>Packages dikhayein<select name="show_packages"><option value="1" <%= s.show_packages ? 'selected' : '' %>>Yes</option><option value="0" <%= s.show_packages ? '' : 'selected' %>>No</option></select></label>
+<label>Website par<select name="active"><option value="1" <%= s.active ? 'selected' : '' %>>Dikhayein</option><option value="0" <%= s.active ? '' : 'selected' %>>Chhupayein</option></select></label><label>Order<input type="number" min="0" name="sort" value="<%= s.sort %>"></label></div>
+<h2>Card photo</h2><%- include('_picker', { name: 'image', photos: [s.image], max: 1 }) %><h2>Banner</h2><%- include('_picker', { name: 'banner', photos: [s.banner], max: 1 }) %><h2>Page ki photos</h2><%- include('_picker', { name: 'photos[]', photos: s.photos, max: 8 }) %>
+<div class="row start"><button class="btn">Save</button><% if (s.id && s.active) { %><a class="btn line" href="/services/<%= s.slug %>" target="_blank" rel="noopener">Website par dekhein</a><% } %></div></form>
+<% if (s.id) { %><form method="post" action="/admin/services/<%= s.id %>/delete" data-confirm><%- include('_csrf') %><button class="btn sm danger"><%- icon('trash-2') %>Service hatayein</button></form><% } %>
+<%- include('_end') %>

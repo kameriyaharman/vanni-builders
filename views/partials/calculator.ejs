@@ -1,0 +1,20 @@
+<form class="panel calc" id="calculator" action="/contact" method="get" data-calc data-basement="<%= calcSettings.basementRate %>" data-lift="<%= calcSettings.liftCost %>" data-wa="<%= u.digits(company.whatsapp) %>">
+  <p class="eyebrow">Cost calculator</p>
+  <<%= heading %> class="h3">Apne ghar ka kharcha jaanein</<%= heading %>>
+  <div class="fields three">
+    <label>Plot size (sq ft)<input type="number" name="plot" inputmode="numeric" min="100" max="100000" value="<%= calc.plot %>" required></label>
+    <label>Floors<select name="floors"><% for (let n = 1; n <= 5; n += 1) { %><option value="<%= n %>" <%= n === calc.floors ? 'selected' : '' %>><%= u.floorsLabel(n) %></option><% } %></select></label>
+    <label>Built-up per floor (sq ft)<input type="number" name="area" inputmode="numeric" min="100" max="100000" value="<%= calc.area %>" required></label>
+    <label>Package<select name="package"><% packages.forEach((p) => { %><option value="<%= p.id %>" data-rate="<%= p.rate %>" <%= p.id === calc.package.id ? 'selected' : '' %>><%= p.name %></option><% }) %></select></label>
+    <label>City<input name="city" value="<%= calc.city %>" maxlength="60" autocomplete="address-level2"></label>
+    <fieldset><legend>Extras</legend><div class="checks"><label><input type="checkbox" name="basement" value="1" <%= calc.basement ? 'checked' : '' %>> Basement</label><label><input type="checkbox" name="lift" value="1" <%= calc.lift ? 'checked' : '' %>> Lift</label></div></fieldset>
+  </div>
+  <p class="hint warn" data-area-warn <%= calc.area > calc.plot ? '' : 'hidden' %>>Built-up area plot size se zyada hai, ek baar check kar lein.</p>
+  <div class="result" aria-live="polite">
+    <p data-out="formula"><%= calc.floors %> floor<%= calc.floors > 1 ? 's' : '' %> × <%= calc.area.toLocaleString('en-IN') %> sq ft = <b><%= result.builtUp.toLocaleString('en-IN') %> sq ft</b> × <%= u.inr(calc.package.rate) %></p>
+    <strong data-out="total"><%= u.inr(result.total) %></strong>
+    <p>Approx range <span data-out="range"><%= u.inr(result.low) %> – <%= u.inr(result.high) %></span> · final rate site visit ke baad</p>
+    <p data-out="extras" <%= result.unpriced.length ? '' : 'hidden' %>><%= result.unpriced.join(' aur ') %> ka kharcha isme shaamil nahi, site visit par batayenge.</p>
+  </div>
+  <div class="actions"><button class="btn gold">Get detailed quote</button><a class="btn wa" data-calc-wa href="<%= waHello %>" target="_blank" rel="noopener"><%- icon('whatsapp') %> Send on WhatsApp</a></div>
+</form>

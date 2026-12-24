@@ -1,0 +1,5 @@
+<div class="picker" data-picker="<%= name %>" data-max="<%= max %>">
+  <div class="picker-list"><% photos.filter(Boolean).forEach((p) => { %><figure><img src="<%= p %>" alt=""><input type="hidden" name="<%= name %>" value="<%= p %>"><button type="button" data-remove aria-label="Photo hatayein"><%- icon('x') %></button><% if (max > 1) { %><button type="button" data-first>Pehle lagayein</button><% } %></figure><% }) %></div>
+  <div class="picker-add"><label class="btn sm line"><%- icon('upload') %>Upload<input type="file" accept="image/*" <%= max > 1 ? 'multiple' : '' %>></label><button type="button" class="btn sm line" data-library><%- icon('image') %>Gallery se chunein</button><span data-msg role="status"></span></div>
+  <div class="library" hidden></div>
+</div>

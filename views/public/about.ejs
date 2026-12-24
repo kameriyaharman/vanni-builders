@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<section class="sec"><div class="wrap about">
+  <div><p class="eyebrow">About us</p><h1 class="h2"><%= content.about.title %></h1><p class="lead"><%= content.about.text %></p>
+    <div class="values"><% content.about.values.forEach((x) => { %><div class="card"><h2><%= x.title %></h2><p><%= x.text %></p></div><% }) %></div></div>
+  <div class="about-photo"><img src="<%= content.about.image %>" alt="" width="900" height="675">
+    <div class="founder"><strong><%= company.founder %></strong><span>Founder, <%= company.name %></span><a href="<%= u.tel(company.phone) %>"><%- icon('phone') %> <%= company.phone %></a></div></div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+  <h2 class="eyebrow">Our team</h2>
+  <div class="grid4 team"><% content.team.forEach((t) => { %><div class="card">
+    <% if (t.photo) { %><img src="<%= t.photo %>" alt="" width="108" height="108" loading="lazy"><% } else { %><span class="avatar"><% if (t.icon) { %><%- icon(t.icon) %><% } else { %><%= t.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() %><% } %></span><% } %>
+    <h3><%= t.name %></h3><p><%= t.role %></p></div><% }) %></div>
+</div></section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

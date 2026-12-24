@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<section class="banner"><img src="<%= service.banner || service.image %>" alt="" width="1800" height="900" fetchpriority="high">
+  <div class="wrap"><div class="banner-card"><p><a href="/">Home</a> / <a href="/services">Services</a></p><h1><%= service.title %></h1></div></div></section>
+<section class="sec"><div class="wrap svc-detail">
+  <div><p class="lead"><%= service.description %></p>
+    <h2 class="h4">Kya shaamil hai</h2>
+    <ul class="ticks"><% u.lines(service.includes).forEach((x) => { %><li><%- icon('check') %><%= x %></li><% }) %></ul>
+    <div class="actions"><a class="btn gold" href="/contact?service=<%= service.slug %>">Free site visit book karein</a></div></div>
+  <% if (service.photos.length) { %><div class="photos"><% service.photos.forEach((p) => { %><img src="<%= p %>" alt="" width="900" height="675" loading="lazy"><% }) %></div><% } %>
+</div></section>
+<% if (packages.length) { %><%- include('../partials/packages') %><% } %>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

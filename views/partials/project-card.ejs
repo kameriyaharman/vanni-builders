@@ -1,0 +1,7 @@
+<a class="card project-card" href="/projects/<%= p.slug %>">
+  <img src="<%= p.photos[0] || '/img/seed/blueprint.webp' %>" alt="" width="900" height="675" loading="lazy">
+  <div class="card-body">
+    <div class="row"><h3><%= p.name %></h3><span class="badge <%= p.status %>"><%= u.PROJECT_STATUS[p.status] %></span></div>
+    <p><%= u.projectMeta(p) %></p>
+  </div>
+</a>

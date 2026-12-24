@@ -1,0 +1,12 @@
+<%- include('_top') %>
+<div class="kpis"><div class="box"><span>Enquiries (<%= month %>)</span><b><%= total %></b><small>+<%= week %> pichhle 7 din me</small></div><div class="box"><span>Site visits</span><b class="blue"><%= counts.visit || 0 %></b></div><div class="box"><span>Quotes sent</span><b class="purple"><%= counts.quote || 0 %></b></div><div class="box"><span>Won</span><b class="green"><%= counts.won || 0 %></b><small><%= u.inrShort(wonValue) %> value</small></div></div>
+<div class="cols"><div>
+  <section class="box"><div class="row"><h2><%- icon('inbox') %>Website enquiries</h2><a class="btn sm line" href="/admin/enquiries">Sab dekhein</a></div>
+  <% if (recent.length) { %><%- include('_rows', { rows: recent }) %><% } else { %><p class="mute">Abhi koi enquiry nahi aayi. Website ke form ya calculator se aane par yahan dikhegi.</p><% } %></section>
+  <% if (due.length) { %><section class="box"><h2><%- icon('calendar') %>Follow-up baaki</h2><ul class="due"><% due.forEach((e) => { %><li><a href="/admin/enquiries/<%= e.id %>"><b><%= e.name %></b> · <%= e.mobile %></a><span class="<%= e.follow_up < today ? 'late' : '' %>"><%= u.date(e.follow_up) %></span></li><% }) %></ul></section><% } %>
+</div><div>
+  <section class="box"><div class="row"><h2><%- icon('construction') %>Projects</h2><a class="btn sm" href="/admin/projects/new"><%- icon('plus') %>Naya project</a></div><ul class="due"><% projects.forEach((p) => { %><li><a href="/admin/projects/<%= p.id %>"><b><%= p.name %></b></a><span><%= u.PROJECT_STATUS[p.status] %></span></li><% }) %></ul></section>
+  <section class="box"><h2><%- icon('calculator') %>Calculator rates</h2><form method="post" action="/admin/rates"><%- include('_csrf') %><input type="hidden" name="from" value="dashboard">
+  <% packages.forEach((p, i) => { %><label class="inline"><span><%= p.name %></span><input type="hidden" name="packages[<%= i %>][id]" value="<%= p.id %>"><input type="hidden" name="packages[<%= i %>][name]" value="<%= p.name %>"><span>₹</span><input type="number" min="1" name="packages[<%= i %>][rate]" value="<%= p.rate %>" required><span>/ sq ft</span></label><% }) %><button class="btn">Save</button></form></section>
+</div></div>
+<%- include('_end') %>

@@ -1,0 +1,4 @@
+<%- include('_top') %>
+<div class="row"><p class="mute"><%= services.length %> services</p><a class="btn" href="/admin/services/new"><%- icon('plus') %>Nayi service</a></div>
+<div class="tiles"><% services.forEach((s) => { %><a class="box tile" href="/admin/services/<%= s.id %>"><img src="<%= s.image %>" alt="" loading="lazy"><div><b><%= s.title %></b><p><%= s.short %></p><% if (!s.active) { %><span class="badge s-lost">Chhupi hui</span><% } %></div></a><% }) %></div>
+<%- include('_end') %>

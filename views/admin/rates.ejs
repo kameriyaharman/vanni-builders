@@ -1,0 +1,9 @@
+<%- include('_top') %>
+<form method="post" class="box"><%- include('_csrf') %><p class="mute">Ye rates calculator aur service page ke packages, dono jagah lagte hain.</p>
+<div class="f3"><% [...packages, { id: '', name: '', rate: '', features: '', popular: 0 }].forEach((p, i) => { %><fieldset><legend><%= p.name || 'Naya package (optional)' %></legend><input type="hidden" name="packages[<%= i %>][id]" value="<%= p.id %>">
+<label>Name<input name="packages[<%= i %>][name]" value="<%= p.name %>" <%= p.id ? 'required' : '' %> maxlength="40"></label><label>Rate (₹ / sq ft)<input type="number" min="1" name="packages[<%= i %>][rate]" value="<%= p.rate %>" <%= p.id ? 'required' : '' %>></label>
+<label>Kya shaamil hai (har line me ek)<textarea rows="5" name="packages[<%= i %>][features]"><%= p.features %></textarea></label><label class="check"><input type="radio" name="popular" value="<%= i %>" <%= p.popular ? 'checked' : '' %>>Popular</label></fieldset><% }) %></div>
+<h2>Extras</h2><p class="mute">0 rakhenge to calculator batayega ki iska kharcha site visit par milega.</p><div class="f2"><label>Basement (₹ / sq ft)<input name="basementRate" inputmode="numeric" value="<%= calc.basementRate %>"></label><label>Lift (₹ total)<input name="liftCost" inputmode="numeric" value="<%= calc.liftCost %>"></label>
+<label class="wide">Rates ke neeche ka note<input name="rateNote" value="<%= calc.rateNote %>" maxlength="300"></label></div><button class="btn">Save</button></form>
+<% if (packages.length > 1) { %><div class="row start"><% packages.forEach((p) => { %><form method="post" action="/admin/packages/<%= p.id %>/delete" data-confirm><%- include('_csrf') %><button class="btn sm danger"><%- icon('trash-2') %><%= p.name %> hatayein</button></form><% }) %></div><% } %>
+<%- include('_end') %>

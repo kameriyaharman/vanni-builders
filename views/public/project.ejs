@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<% const rows = [['Location', project.location], ['Type', [u.TYPES[project.type], project.floors].filter(Boolean).join(' · ')], ['Built-up', project.built_up], ['Package', project.package], ['Duration', project.duration], ['Status', [u.PROJECT_STATUS[project.status], project.completed_on].filter(Boolean).join(' — ')]].filter((r) => r[1]); %>
+<section class="sec tint"><div class="wrap proj">
+  <div class="gallery" data-gallery>
+    <img class="gallery-main" src="<%= project.photos[0] || '/img/seed/blueprint.webp' %>" alt="<%= project.name %>" width="900" height="675">
+    <% if (project.photos.length > 1) { %><div class="thumbs"><% project.photos.forEach((p, i) => { %><a href="<%= p %>" class="<%= i === 0 ? 'on' : '' %>" aria-label="Photo <%= i + 1 %>"><img src="<%= p %>" alt="" width="900" height="675" loading="lazy"></a><% }) %></div><% } %>
+  </div>
+  <div><p class="eyebrow">Project detail</p><h1 class="h2"><%= project.name %></h1>
+    <dl class="card facts"><% rows.forEach(([k, val]) => { %><div><dt><%= k %></dt><dd><%= val %></dd></div><% }) %></dl>
+    <% if (project.description) { %><p class="lead pre"><%= project.description %></p><% } %>
+    <% if (u.lines(project.timeline).length) { %><h2 class="h4">Construction timeline</h2>
+    <ol class="timeline"><% u.lines(project.timeline).forEach((l) => { const [stage, ...when] = l.split('|'); %><li><b><%= stage.trim() %></b><% if (when.length) { %> · <%= when.join('|').trim() %><% } %></li><% }) %></ol><% } %>
+    <div class="actions"><a class="btn gold" href="/contact">Aisa ghar banwana hai</a><a class="btn line" href="/projects">All projects</a></div></div>
+</div></section>
+<% if (others.length) { %><section class="sec"><div class="wrap"><h2 class="h2">Aur projects</h2><div class="grid3 gap-top"><% others.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %></div></div></section><% } %>
+<%- include('../partials/foot') %>

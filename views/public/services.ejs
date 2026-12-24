@@ -1,0 +1,8 @@
+<%- include('../partials/head') %>
+<section class="sec"><div class="wrap">
+  <div class="page-head"><p class="eyebrow"><%= content.services.eyebrow %></p><h1 class="h2"><%= content.services.title %></h1></div>
+  <div class="svc-list"><% services.forEach((s) => { %>
+    <a class="card" href="/services/<%= s.slug %>"><img src="<%= s.image %>" alt="" width="900" height="675"><div><h2><%= s.title %></h2><p><%= s.short %></p><span class="more">Learn more <%- icon('arrow-right') %></span></div></a><% }) %></div>
+</div></section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

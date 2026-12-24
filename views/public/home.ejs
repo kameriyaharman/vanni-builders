@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<section class="hero">
+  <img class="hero-img" src="<%= content.hero.image %>" alt="" width="1600" height="1200" fetchpriority="high">
+  <div class="wrap"><div class="hero-card">
+    <p class="eyebrow desk"><%= content.hero.eyebrow %></p>
+    <h1><%= content.hero.title %></h1>
+    <p class="desk lead"><%= content.hero.text %></p>
+    <p class="mob"><%= content.hero.mobileText %></p>
+    <div class="actions desk"><a class="btn gold" href="/cost-calculator">Get free estimate</a><a class="btn navy" href="/projects">View projects</a><a class="btn wa" href="<%= waHello %>" target="_blank" rel="noopener"><%- icon('whatsapp') %> WhatsApp</a></div>
+  </div></div>
+</section>
+<div class="wrap hero-m mob"><a class="btn gold" href="/cost-calculator">Free estimate</a><a class="btn wa" href="<%= waHello %>" target="_blank" rel="noopener" aria-label="WhatsApp karein"><%- icon('whatsapp') %></a></div>
+<div class="wrap"><dl class="stats"><% content.stats.forEach((s) => { %><div><dd><%= s.value %></dd><dt><%= s.label %></dt></div><% }) %></dl></div>
+
+<section class="sec sec-services"><div class="wrap">
+  <div class="center"><p class="eyebrow"><%= content.services.eyebrow %></p><h2 class="h2"><%= content.services.title %></h2></div>
+  <div class="grid4 svc-grid"><% services.forEach((s) => { %>
+    <a class="card svc" href="/services/<%= s.slug %>">
+      <img src="<%= s.image %>" alt="" width="900" height="675" loading="lazy"><span class="svc-ic"><%- icon(s.icon) %></span>
+      <div class="card-body"><h3><%= s.title %></h3><p><%= s.short %></p><span class="more">Learn more <%- icon('arrow-right') %></span></div>
+    </a><% }) %></div>
+</div></section>
+
+<section class="sec tint"><div class="wrap why">
+  <div class="photos"><% content.why.photos.forEach((p) => { %><img src="<%= p %>" alt="" width="900" height="675" loading="lazy"><% }) %></div>
+  <div><p class="eyebrow"><%= content.why.eyebrow %></p><h2 class="h2"><%= content.why.title %></h2>
+    <ul class="why-list"><% content.why.items.forEach((i) => { %><li><span><%- icon(i.icon) %></span><div><h3><%= i.title %></h3><p><%= i.text %></p></div></li><% }) %></ul></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="center"><p class="eyebrow"><%= content.process.eyebrow %></p><h2 class="h2"><%= content.process.title %></h2></div>
+  <ol class="steps"><% content.process.steps.forEach((s, i) => { %><li><span><%= i + 1 %></span><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %></ol>
+</div></section>
+
+<% if (projects.length) { %>
+<section class="sec tint"><div class="wrap">
+  <div class="row head"><div><p class="eyebrow"><%= content.projects.eyebrow %></p><h2 class="h2"><%= content.projects.title %></h2></div><a class="btn line" href="/projects">All projects <%- icon('arrow-right') %></a></div>
+  <div class="grid3"><% projects.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>

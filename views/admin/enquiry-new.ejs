@@ -1,0 +1,8 @@
+<%- include('_top') %>
+<form class="box slim" method="post"><%- include('_csrf') %><p class="mute">Call ya WhatsApp par aayi enquiry yahan jodein.</p><div class="f2">
+<label>Name<input name="name" value="<%= form.name %>" required maxlength="80"></label><label>Mobile<input name="mobile" type="tel" value="<%= form.mobile %>" required maxlength="20"></label>
+<label>Source<select name="source"><% Object.entries(u.SOURCES).forEach(([k, l]) => { %><option value="<%= k %>" <%= k === form.source ? 'selected' : '' %>><%= l %></option><% }) %></select></label>
+<label>Service<select name="service"><% services.forEach((s) => { %><option <%= s === form.service ? 'selected' : '' %>><%= s %></option><% }) %></select></label>
+<label>Location<input name="location" value="<%= form.location %>" maxlength="120"></label><label>Size<input name="size" value="<%= form.size %>" maxlength="60"></label>
+<label class="wide">Message<textarea name="message" rows="3"><%= form.message %></textarea></label></div><button class="btn">Save</button></form>
+<%- include('_end') %>

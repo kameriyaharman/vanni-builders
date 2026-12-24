@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title.includes(company.name) ? title : `${title} | ${company.name}` %></title>
+<meta name="description" content="<%= description %>">
+<% if (!indexable) { %><meta name="robots" content="noindex"><% } %>
+<link rel="canonical" href="<%= canonical %>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= base %>/img/og.jpg">
+<meta name="theme-color" content="#1b2a4b">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=<%= v %>">
+<script src="/js/site.js?v=<%= v %>" defer></script>
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'GeneralContractor', name: company.name, url: base, telephone: `+91 ${company.phone}`, email: company.email,
+  image: `${base}/img/og.jpg`, address: { '@type': 'PostalAddress', streetAddress: company.address, addressLocality: 'Hisar', addressRegion: 'Haryana', addressCountry: 'IN' },
+}).replace(/</g, '\\u003c') %></script>
+</head>
+<body class="<%= nav === 'home' ? 'is-home' : 'is-inner' %>">
+<a class="skip" href="#main">Seedha content par jaayein</a>
+<div class="topbar"><div class="wrap">
+  <span><%- icon('map-pin') %> <%= company.address %></span>
+  <span class="topbar-r"><a href="mailto:<%= company.email %>"><%- icon('mail') %> <%= company.email %></a><a href="<%= u.tel(company.phone) %>"><%- icon('phone') %> <%= company.phone %></a></span>
+</div></div>
+<header class="header"><div class="wrap">
+  <a class="logo" href="/"><img src="/img/logo.webp" width="362" height="290" alt="<%= company.name %> — home"></a>
+  <% if (nav !== 'home') { %>
+  <div class="mbar"><a href="<%= nav === 'services' && path !== '/services' ? '/services' : nav === 'projects' && path !== '/projects' ? '/projects' : '/' %>" aria-label="Peeche jaayein"><%- icon('arrow-left') %></a><span><%= locals.bar || title %></span></div>
+  <% } %>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><%- icon('menu') %></button>
+  <nav class="nav" id="nav" aria-label="Main menu">
+    <% [['home','/','Home'],['about','/about','About'],['services','/services','Services'],['projects','/projects','Projects'],['calculator','/cost-calculator','Cost calculator'],['contact','/contact','Contact']].forEach(([k, href, label]) => { %>
+    <a href="<%= href %>" <% if (nav === k) { %>class="on" aria-current="page"<% } %>><%= label %></a>
+    <% }) %>
+  </nav>
+  <a class="btn gold header-cta" href="/contact"><%- icon('phone') %> Free site visit</a>
+</div></header>
+<main id="main">

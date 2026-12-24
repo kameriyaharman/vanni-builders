@@ -1,0 +1,5 @@
+<div class="table"><table><thead><tr><th>ID</th><th>Name</th><th>Service · location</th><th>Size</th><th>Source</th><th>Status</th></tr></thead><tbody>
+<% rows.forEach((e) => { %><tr><td><a href="/admin/enquiries/<%= e.id %>"><b>EQ-<%= e.id %></b></a><small><%= u.dateTime(e.created_at) %></small></td><td><%= e.name %><small><%= e.mobile %></small></td>
+<td><%= [e.service, e.location].filter(Boolean).join(' · ') || '–' %></td><td><%= e.size || '–' %></td><td><%= u.SOURCES[e.source] %> <%= e.estimate ? u.inrShort(e.estimate) : '' %></td>
+<td><span class="badge s-<%= e.status %>"><%= u.ENQUIRY_STATUS[e.status] %><%= e.status === 'visit' && e.visit_date ? ` ${u.date(e.visit_date).replace(/ \d{4}$/, '')}` : '' %></span></td></tr><% }) %>
+</tbody></table></div>

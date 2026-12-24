@@ -1,0 +1,9 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf" content="<%= csrf %>">
+<title><%= title %> | Admin</title><link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/css/admin.css?v=<%= v %>"><script src="/js/admin.js?v=<%= v %>" defer></script></head>
+<body><aside class="side"><a class="side-logo" href="/admin"><img src="/img/logo.webp" width="362" height="290" alt="<%= company.name %>"></a>
+<div class="who"><b><%= company.founder %></b><span>Admin · <%= username %></span></div>
+<nav aria-label="Admin menu"><% [['dashboard','','layout-dashboard','Dashboard'],['enquiries','enquiries','inbox','Enquiries'],['projects','projects','construction','Projects'],['gallery','gallery','image','Gallery'],['rates','rates','calculator','Cost rates'],['services','services','hammer','Services'],['pages','pages','file-text','Pages & banners'],['settings','settings','settings','Settings']].forEach(([k, href, ic, label]) => { %>
+<a href="/admin<%= href && `/${href}` %>" <% if (nav === k) { %>class="on" aria-current="page"<% } %>><%- icon(ic) %><%= label %><% if (k === 'enquiries' && newCount) { %><em><%= newCount %></em><% } %></a><% }) %></nav>
+<div class="side-end"><a href="/" target="_blank" rel="noopener"><%- icon('external-link') %>Website dekhein</a><form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button><%- icon('log-out') %>Logout</button></form></div></aside>
+<main><header class="top"><h1><%= title %></h1><a class="bell" href="/admin/enquiries?status=new" aria-label="<%= newCount %> nayi enquiries"><%- icon('bell') %><b><%= newCount %></b></a></header>
+<% if (flash) { %><p class="ok" role="status"><%= flash %></p><% } %><% if (error) { %><p class="err" role="alert"><%= error %></p><% } %>

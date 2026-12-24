@@ -1,0 +1,8 @@
+<%- include('_top') %>
+<% const qs = (o) => new URLSearchParams(Object.entries({ status, q, ...o }).filter((x) => x[1])).toString(); %>
+<section class="box"><div class="row wrap"><nav class="chips" aria-label="Status filter"><a href="?<%= qs({ status: '' }) %>" class="<%= status ? '' : 'on' %>">All</a><% Object.entries(u.ENQUIRY_STATUS).forEach(([k, l]) => { %><a href="?<%= qs({ status: k }) %>" class="<%= status === k ? 'on' : '' %>"><%= l %></a><% }) %></nav>
+<div class="row"><a class="btn sm line" href="/admin/enquiries.csv?<%= qs({}) %>"><%- icon('download') %>Excel (CSV)</a><a class="btn sm" href="/admin/enquiries/new"><%- icon('plus') %>Nayi enquiry</a></div></div>
+<form class="search" method="get"><input type="hidden" name="status" value="<%= status %>"><input type="search" name="q" value="<%= q %>" placeholder="Naam, mobile, location ya EQ number" aria-label="Search"><button class="btn line"><%- icon('search') %>Search</button></form>
+<% if (rows.length) { %><%- include('_rows') %><% } else { %><p class="mute">Koi enquiry nahi mili.</p><% } %>
+<div class="row"><span class="mute"><%= total %> enquiries</span><% if (pages > 1) { %><span><% if (page > 1) { %><a class="btn sm line" href="?<%= qs({ page: page - 1 }) %>">Pichhla</a><% } %> <%= page %> / <%= pages %> <% if (page < pages) { %><a class="btn sm line" href="?<%= qs({ page: page + 1 }) %>">Agla</a><% } %></span><% } %></div></section>
+<%- include('_end') %>

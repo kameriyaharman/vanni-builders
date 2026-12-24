@@ -1,0 +1,11 @@
+<%- include('_top') %>
+<div class="cols"><section class="box"><div class="row"><h2><%= e.name %></h2><span class="badge s-<%= e.status %>"><%= u.ENQUIRY_STATUS[e.status] %></span></div>
+<div class="row start"><a class="btn sm" href="tel:+91<%= e.mobile %>"><%- icon('phone') %><%= e.mobile %></a><a class="btn sm wa" href="<%= u.wa(`91${e.mobile}`, `Namaste ${e.name}, ${company.name} se. Aapki enquiry EQ-${e.id} mil gayi hai.`) %>" target="_blank" rel="noopener"><%- icon('whatsapp') %>WhatsApp</a></div>
+<dl><% [['Service', e.service], ['Location', e.location], ['Size', e.size], ['Start time', e.start_time], ['Source', u.SOURCES[e.source]], ['Calculator', e.calc], ['Estimate', e.estimate && u.inr(e.estimate)], ['Message', e.message], ['Aayi', u.dateTime(e.created_at)]].filter((r) => r[1]).forEach(([k, val]) => { %><div><dt><%= k %></dt><dd><%= val %></dd></div><% }) %></dl>
+<% if (notes.length) { %><h2>Notes</h2><ul class="notes"><% notes.forEach((n) => { %><li><p><%= n.body %></p><small><%= u.dateTime(n.created_at) %></small></li><% }) %></ul><% } %></section>
+<div><form class="box" method="post"><%- include('_csrf') %><h2>Update</h2>
+<label>Status<select name="status"><% Object.entries(u.ENQUIRY_STATUS).forEach(([k, l]) => { %><option value="<%= k %>" <%= k === e.status ? 'selected' : '' %>><%= l %></option><% }) %></select></label>
+<div class="f2"><label>Site visit date<input type="date" name="visit_date" value="<%= e.visit_date %>"></label><label>Follow-up date<input type="date" name="follow_up" value="<%= e.follow_up %>"></label></div>
+<label>Quote / deal value (₹)<input name="value" inputmode="numeric" value="<%= e.value || '' %>"></label><label>Naya note<textarea name="note" rows="3" maxlength="1000"></textarea></label><button class="btn">Save</button></form>
+<form method="post" action="/admin/enquiries/<%= e.id %>/delete" data-confirm><%- include('_csrf') %><button class="btn sm danger"><%- icon('trash-2') %>Enquiry hatayein</button></form></div></div>
+<%- include('_end') %>

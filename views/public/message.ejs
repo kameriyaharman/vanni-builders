@@ -1,0 +1,6 @@
+<%- include('../partials/head') %>
+<section class="sec tint"><div class="wrap narrow"><div class="panel center">
+  <h1 class="h2"><%= heading %></h1><p class="lead"><%= message %></p>
+  <div class="actions"><a class="btn gold" href="/">Home page</a><a class="btn line" href="<%= u.tel(company.phone) %>"><%- icon('phone') %> <%= company.phone %></a></div>
+</div></div></section>
+<%- include('../partials/foot') %>

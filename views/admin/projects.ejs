@@ -1,0 +1,4 @@
+<%- include('_top') %>
+<div class="row"><p class="mute"><%= projects.length %> projects</p><a class="btn" href="/admin/projects/new"><%- icon('plus') %>Naya project</a></div>
+<div class="tiles"><% projects.forEach((p) => { %><a class="box tile" href="/admin/projects/<%= p.id %>"><% if (p.photos[0]) { %><img src="<%= p.photos[0] %>" alt="" loading="lazy"><% } else { %><span class="noimg">Photo nahi hai</span><% } %><div><b><%= p.name %></b><p><%= u.projectMeta(p) %></p><span class="badge <%= p.status === 'completed' ? 's-won' : 's-visit' %>"><%= u.PROJECT_STATUS[p.status] %></span><% if (p.show_home) { %> <span class="badge s-new">Home par</span><% } %></div></a><% }) %></div>
+<%- include('_end') %>

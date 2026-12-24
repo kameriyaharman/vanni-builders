@@ -1,0 +1,4 @@
+<%- include('_top') %>
+<section class="box"><div class="picker-add" data-gallery-upload><label class="btn"><%- icon('upload') %>Photos upload karein<input type="file" accept="image/*" multiple></label><span data-msg role="status"></span></div><p class="mute">Yahan ki photos projects, services aur banners me chun sakte hain. Jo photo website par lagi hai woh yahan se nahi hategi.</p></section>
+<div class="tiles small"><% media.forEach((m) => { %><div class="box tile"><img src="<%= m.url %>" alt="" loading="lazy"><div><% if (m.used.length) { %><p>Lagi hai: <%= m.used.join(', ') %></p><% } else { %><form method="post" action="/admin/media/<%= m.id %>/delete" data-confirm><%- include('_csrf') %><button class="btn sm danger"><%- icon('trash-2') %>Hatayein</button></form><% } %></div></div><% }) %></div>
+<%- include('_end') %>

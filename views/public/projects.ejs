@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<section class="sec"><div class="wrap">
+  <div class="row head"><div class="page-head"><p class="eyebrow">Portfolio</p><h1 class="h2">Our Projects</h1></div>
+    <nav class="chips" aria-label="Projects filter"><% filters.forEach(([k, label]) => { %><a href="/projects<%= k === 'all' ? '' : `?filter=${k}` %>" <% if (k === filter) { %>class="on" aria-current="true"<% } %>><%= label %></a><% }) %></nav></div>
+  <% if (projects.length) { %><div class="grid3"><% projects.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %></div>
+  <% } else { %><p class="empty">Is category me abhi koi project nahi hai. <a href="/projects">Saare projects dekhein</a></p><% } %>
+</div></section>
+<%- include('../partials/cta') %>
+<%- include('../partials/foot') %>
