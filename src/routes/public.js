@@ -1,10 +1,10 @@
 const express = require('express');
-const { rateLimit } = require('express-rate-limit');
 const config = require('../config');
 const { db, getSetting } = require('../db');
 const u = require('../util');
 const calculator = require('../calculator');
 const enquiries = require('../enquiries');
+const limit = require('../limit');
 
 const router = express.Router();
 const withPhotos = (row) => row && { ...row, photos: JSON.parse(row.photos) };
@@ -86,8 +86,7 @@ function contactLocals(req, res) {
 
 router.get('/contact', (req, res) => res.render('public/contact', contactLocals(req, res)));
 
-const formLimit = rateLimit({
-  windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+const formLimit = limit({
   handler: (req, res) => res.status(429).render('public/message', {
     title: 'Thodi der baad try karein', nav: 'contact', heading: 'Bahut saari requests aa gayi hain', message: 'Kripya 15 minute baad dobara try karein, ya seedha call / WhatsApp karein.',
   }),

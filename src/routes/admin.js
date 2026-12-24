@@ -1,12 +1,12 @@
 const express = require('express');
 const multer = require('multer');
-const { rateLimit } = require('express-rate-limit');
 const { db, getSetting, setSetting } = require('../db');
 const auth = require('../auth');
 const u = require('../util');
 const enquiries = require('../enquiries');
 const images = require('../images');
 const notify = require('../notify');
+const limit = require('../limit');
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
@@ -24,8 +24,8 @@ router.use((req, res, next) => {
 });
 
 // ---------- Login ----------
-const loginLimit = rateLimit({
-  windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true, requestWasSuccessful: (req, res) => res.statusCode < 400,
+const loginLimit = limit({
+  skipSuccessfulRequests: true, requestWasSuccessful: (req, res) => res.statusCode < 400,
   handler: (req, res) => res.status(429).render('admin/login', { error: 'Bahut baar galat login hua. 15 minute baad try karein.', username: '' }),
 });
 router.get('/login', (req, res) => (auth.currentSession(req) ? res.redirect('/admin') : res.render('admin/login', { error: '', username: '' })));

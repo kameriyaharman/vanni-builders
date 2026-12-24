@@ -157,3 +157,10 @@ test('password change', async () => {
   assert.equal((await req('/admin')).status, 302);
   assert.equal((await post('/admin/login', { username: 'admin', password: 'second-password' })).status, 303);
 });
+
+test('each visitor has their own form limit', async () => {
+  const send = (ip) => req('/contact', { method: 'POST', headers: { 'x-real-ip': ip }, body: new URLSearchParams({ name: '' }) });
+  for (let i = 0; i < 10; i += 1) assert.equal((await send('203.0.113.5')).status, 422);
+  assert.equal((await send('203.0.113.5')).status, 429);
+  assert.equal((await send('203.0.113.6')).status, 422);
+});
