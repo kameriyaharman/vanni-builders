@@ -14,6 +14,8 @@ ADMIN_PASSWORD=choose-a-password npm start   # http://localhost:3000
 npm test
 ```
 
+`npm ci` compiles the SQLite driver, so it needs Python 3, `make` and a C++ compiler. The Docker build brings its own.
+
 The first start creates the tables, the sample content from the design and one admin user.
 `ADMIN_PASSWORD` is only read when no admin user exists. After that, change it in Admin > Settings.
 
@@ -21,7 +23,7 @@ The first start creates the tables, the sample content from the design and one a
 
 ## Railway
 
-The service builds from the `Dockerfile` and needs a volume mounted at `/data`.
+The service builds from the `Dockerfile`, needs a volume mounted at `/data` and uses `/healthz` as its health check.
 Set `ADMIN_PASSWORD`. Every push to `main` deploys.
 
 ## Linux server
