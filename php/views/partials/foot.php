@@ -13,7 +13,7 @@
       <a href="https://www.instagram.com/vaanibuilders0013/" target="_blank" rel="noopener" aria-label="Instagram @vaanibuilders0013"><?= icon('instagram') ?> @vaanibuilders0013</a>
       <span><?= icon('map-pin') ?> <?= e($company['address']) ?></span></div>
   </div>
-  <div class="footer-end"><div class="wrap"><span>© <?= ist()->format('Y') ?> <?= e($company['name']) ?>, Hisar</span><span><?= e($content['hero']['title']) ?></span></div></div>
+  <div class="footer-end"><div class="wrap"><span>© <?= ist()->format('Y') ?> <?= e($company['name']) ?>, Hisar</span><span>Developed by <strong>Custom E Solution</strong></span><span><?= e($content['hero']['title']) ?></span></div></div>
 </footer>
 <div class="float">
   <a class="float-call" href="<?= e(tel($company['phone'])) ?>" aria-label="Call karein"><?= icon('phone') ?></a>
