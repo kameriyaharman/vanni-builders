@@ -10,7 +10,7 @@
     <div><h2>Contact</h2><strong><?= e($company['founder']) ?></strong>
       <a href="<?= e(tel($company['phone'])) ?>"><?= icon('phone') ?> <?= e($company['phone']) ?></a>
       <a href="mailto:<?= e($company['email']) ?>"><?= icon('mail') ?> <?= e($company['email']) ?></a>
-      <a href="https://www.instagram.com/vaanibuilders0013/" target="_blank" rel="noopener" aria-label="Instagram @vaanibuilders0013"><?= icon('instagram') ?> @vaanibuilders0013</a>
+      <a href="https://www.instagram.com/vaanibuilders0013/" target="_blank" rel="noopener"><?= icon('instagram') ?> Instagram</a>
       <span><?= icon('map-pin') ?> <?= e($company['address']) ?></span></div>
   </div>
   <div class="footer-end"><div class="wrap"><span>© <?= ist()->format('Y') ?> <?= e($company['name']) ?>, Hisar</span><span>Developed by <strong>Custom E Solution</strong></span><span><?= e($content['hero']['title']) ?></span></div></div>
