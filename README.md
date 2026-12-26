@@ -29,6 +29,7 @@ The first start creates the tables, the sample content from the design and one a
 - The database and photos live in `~/vaani-data`, outside the website folder. Back this folder up.
 - Settings such as `SITE_URL` go into `~/vaani-data/config.php`, which returns an array with the names from `.env.example`.
 - `php ~/vaani-app/php/cli/setup-link.php` prints a one-time link for creating the first admin login.
+- `php/cli/deploy.sh` runs from cron every 15 minutes, so every push to `bigrock` goes live. It logs to `~/vaani-deploy.log`.
 
 ## Railway
 
