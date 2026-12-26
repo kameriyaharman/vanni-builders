@@ -1,6 +1,12 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php
 RewriteEngine On
+# One address for everyone: https://vaanibuilders.com. SSL renewal checks must stay reachable over http.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^(www\.)?vaanibuilders\.com$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://vaanibuilders.com%{REQUEST_URI} [R=301,L]
 # Hidden files stay private. SSL checks use .well-known.
 RewriteRule ^\.(?!well-known/) - [F]
 RewriteCond %{REQUEST_FILENAME} -f
