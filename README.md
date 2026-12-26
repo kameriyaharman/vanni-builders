@@ -25,7 +25,7 @@ The first start creates the tables, the sample content from the design and one a
 
 `php/` holds the same site in PHP 8.3 for hosting without Node.js. It shares `public/`, `src/icons.json` and the database layout with the Node version, so a change to a page must be made in both `views/` and `php/views/`. `SITE=php npm test` runs the test suite against it.
 
-- Clone this branch into `~/vaani-app` and set the domain's document root to `vaani-app/php/public`.
+- Clone this branch into `~/vaani-app` and set the domain's document root to `vaani-app/public`.
 - The database and photos live in `~/vaani-data`, outside the website folder. Back this folder up.
 - Settings such as `SITE_URL` go into `~/vaani-data/config.php`, which returns an array with the names from `.env.example`.
 - `php ~/vaani-app/php/cli/setup-link.php` prints a one-time link for creating the first admin login.

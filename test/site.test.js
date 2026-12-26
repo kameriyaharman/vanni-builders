@@ -31,7 +31,7 @@ before(async () => {
   if (php) {
     const link = execFileSync('php', ['php/cli/setup-link.php'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).trim();
     const port = 30000 + (process.pid % 20000);
-    server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', 'php/public', 'php/public/index.php'], {
+    server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', 'public', 'public/index.php'], {
       cwd: path.join(__dirname, '..'), stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, TRUST_REAL_IP: '1', PHP_CLI_SERVER_WORKERS: '4' },
     });
     base = `http://127.0.0.1:${port}`;
