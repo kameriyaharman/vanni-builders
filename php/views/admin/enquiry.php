@@ -1,0 +1,11 @@
+<?php require __DIR__ . '/_top.php'; ?>
+<div class="cols"><section class="box"><div class="row"><h2><?= e($e['name']) ?></h2><span class="badge s-<?= e($e['status']) ?>"><?= e(ENQUIRY_STATUS[$e['status']]) ?></span></div>
+<div class="row start"><a class="btn sm" href="tel:+91<?= e($e['mobile']) ?>"><?= icon('phone') ?><?= e($e['mobile']) ?></a><a class="btn sm wa" href="<?= e(wa("91{$e['mobile']}", "Namaste {$e['name']}, {$company['name']} se. Aapki enquiry EQ-{$e['id']} mil gayi hai.")) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?>WhatsApp</a></div>
+<dl><?php foreach (array_filter(['Service' => $e['service'], 'Location' => $e['location'], 'Size' => $e['size'], 'Start time' => $e['start_time'], 'Source' => SOURCES[$e['source']], 'Calculator' => $e['calc'], 'Estimate' => $e['estimate'] ? inr($e['estimate']) : '', 'Message' => $e['message'], 'Aayi' => fdatetime($e['created_at'])], 'strlen') as $k => $val) { ?><div><dt><?= e($k) ?></dt><dd><?= e($val) ?></dd></div><?php } ?></dl>
+<?php if (count($notes)) { ?><h2>Notes</h2><ul class="notes"><?php foreach ($notes as $n) { ?><li><p><?= e($n['body']) ?></p><small><?= e(fdatetime($n['created_at'])) ?></small></li><?php } ?></ul><?php } ?></section>
+<div><form class="box" method="post"><?php require __DIR__ . '/_csrf.php'; ?><h2>Update</h2>
+<label>Status<select name="status"><?php foreach (ENQUIRY_STATUS as $k => $l) { ?><option value="<?= e($k) ?>" <?= e($k === $e['status'] ? 'selected' : '') ?>><?= e($l) ?></option><?php } ?></select></label>
+<div class="f2"><label>Site visit date<input type="date" name="visit_date" value="<?= e($e['visit_date']) ?>"></label><label>Follow-up date<input type="date" name="follow_up" value="<?= e($e['follow_up']) ?>"></label></div>
+<label>Quote / deal value (₹)<input name="value" inputmode="numeric" value="<?= e(($e['value'] ?? null) ?: '') ?>"></label><label>Naya note<textarea name="note" rows="3" maxlength="1000"></textarea></label><button class="btn">Save</button></form>
+<form method="post" action="/admin/enquiries/<?= e($e['id']) ?>/delete" data-confirm><?php require __DIR__ . '/_csrf.php'; ?><button class="btn sm danger"><?= icon('trash-2') ?>Enquiry hatayein</button></form></div></div>
+<?php require __DIR__ . '/_end.php'; ?>

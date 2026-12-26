@@ -1,0 +1,4 @@
+<?php require __DIR__ . '/_top.php'; ?>
+<div class="row"><p class="mute"><?= e(count($projects)) ?> projects</p><a class="btn" href="/admin/projects/new"><?= icon('plus') ?>Naya project</a></div>
+<div class="tiles"><?php foreach ($projects as $p) { ?><a class="box tile" href="/admin/projects/<?= e($p['id']) ?>"><?php if (!empty($p['photos'][0])) { ?><img src="<?= e($p['photos'][0]) ?>" alt="" loading="lazy"><?php } else { ?><span class="noimg">Photo nahi hai</span><?php } ?><div><b><?= e($p['name']) ?></b><p><?= e(projectMeta($p)) ?></p><span class="badge <?= e($p['status'] === 'completed' ? 's-won' : 's-visit') ?>"><?= e(PROJECT_STATUS[$p['status']]) ?></span><?php if ($p['show_home']) { ?> <span class="badge s-new">Home par</span><?php } ?></div></a><?php } ?></div>
+<?php require __DIR__ . '/_end.php'; ?>

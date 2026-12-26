@@ -1,0 +1,385 @@
+{
+ "settings": {
+  "company": {
+   "name": "Vaani Builders",
+   "founder": "Aman Kathuria",
+   "phone": "90517-00003",
+   "whatsapp": "919051700003",
+   "email": "vaanibuilders0013@gmail.com",
+   "address": "287/13, Patharo Wali Gali, Dogran Mohalla, Hisar",
+   "officeShort": "Dogran Mohalla, Hisar",
+   "mapQuery": "Dogran Mohalla, Hisar, Haryana",
+   "tagline": "Quality Construction You Can Trust — Hisar.",
+   "metaDescription": "Hisar me residential aur commercial construction, renovation aur architectural design. Free site visit aur estimate."
+  },
+  "calculator": {
+   "basementRate": 0,
+   "liftCost": 0,
+   "rateNote": "Rates approx hain. Final rate site visit ke baad likhit me milega."
+  },
+  "content": {
+   "hero": {
+    "eyebrow": "Hisar · Construction company",
+    "title": "Building Dreams… Together",
+    "text": "Residential aur commercial construction, renovation aur architectural design — ek hi team, ek hi zimmedari. Naksha se chaabi tak.",
+    "mobileText": "Hisar · naksha se chaabi tak",
+    "image": "/img/seed/hero.webp"
+   },
+   "stats": [
+    {
+     "value": "50+",
+     "label": "Projects delivered"
+    },
+    {
+     "value": "10+",
+     "label": "Years experience"
+    },
+    {
+     "value": "4",
+     "label": "Core services"
+    },
+    {
+     "value": "100%",
+     "label": "Transparent billing"
+    }
+   ],
+   "services": {
+    "eyebrow": "Our services",
+    "title": "Ek company, poora construction"
+   },
+   "why": {
+    "eyebrow": "Why Vaani Builders",
+    "title": "Quality Construction You Can Trust",
+    "items": [
+     {
+      "icon": "brick-wall",
+      "title": "Branded material",
+      "text": "Cement, sariya, wiring — brand aur grade likh kar"
+     },
+     {
+      "icon": "clipboard-list",
+      "title": "Fixed rate per sq ft",
+      "text": "Package me kya shaamil hai, pehle se clear"
+     },
+     {
+      "icon": "camera",
+      "title": "Weekly site updates",
+      "text": "Photos + progress WhatsApp par"
+     },
+     {
+      "icon": "timer",
+      "title": "On-time handover",
+      "text": "Stage-wise timeline aur payment"
+     }
+    ],
+    "photos": [
+     "/img/seed/site-work.webp",
+     "/img/seed/architect.webp",
+     "/img/seed/blueprint.webp",
+     "/img/seed/living-room.webp"
+    ]
+   },
+   "process": {
+    "eyebrow": "How we work",
+    "title": "5 steps me aapka ghar",
+    "steps": [
+     {
+      "title": "Consultation",
+      "text": "Site visit, zaroorat aur budget"
+     },
+     {
+      "title": "Design",
+      "text": "Naksha, 3D elevation, estimate"
+     },
+     {
+      "title": "Agreement",
+      "text": "Package, timeline, payment stages"
+     },
+     {
+      "title": "Construction",
+      "text": "Foundation se finishing tak"
+     },
+     {
+      "title": "Handover",
+      "text": "Final inspection aur chaabi"
+     }
+    ]
+   },
+   "projects": {
+    "eyebrow": "Our projects",
+    "title": "Kaam jo bolta hai"
+   },
+   "cta": {
+    "title": "Apna ghar banwana hai?",
+    "text": "Free site visit aur estimate — Aman Kathuria se baat karein"
+   },
+   "about": {
+    "title": "Hisar ki bharosemand construction company",
+    "text": "Vaani Builders ghar, dukaan aur commercial buildings banata hai — design, approval, construction aur finishing ek hi chhat ke neeche. Hamara focus: achha material, saaf hisaab aur waqt par kaam.",
+    "image": "/img/seed/kathuria-residence.webp",
+    "values": [
+     {
+      "title": "Mission",
+      "text": "Har parivar ko mazboot, sundar aur budget me ghar"
+     },
+     {
+      "title": "Vision",
+      "text": "Hisar aur aas-paas ki sabse bharosemand builder team"
+     },
+     {
+      "title": "Quality",
+      "text": "IS-grade material, stage-wise checks"
+     },
+     {
+      "title": "Transparency",
+      "text": "Rate, material list aur payment pehle se likhit"
+     }
+    ]
+   },
+   "team": [
+    {
+     "name": "Aman Kathuria",
+     "role": "Founder · site & client",
+     "icon": "",
+     "photo": ""
+    },
+    {
+     "name": "Architect",
+     "role": "Naksha & 3D",
+     "icon": "drafting-compass",
+     "photo": ""
+    },
+    {
+     "name": "Site engineers",
+     "role": "Quality & supervision",
+     "icon": "construction",
+     "photo": ""
+    },
+    {
+     "name": "Skilled team",
+     "role": "Mason, steel, electric, plumbing",
+     "icon": "hard-hat",
+     "photo": ""
+    }
+   ]
+  },
+  "site": {
+   "indexable": false
+  }
+ },
+ "services": [
+  {
+   "id": 1,
+   "slug": "residential",
+   "title": "Residential Construction",
+   "short": "Kothi, independent floors aur villas — naksha se chaabi tak.",
+   "description": "Kothi, independent floor ya villa — plot ki jaanch, naksha, structure design, approval, construction aur finishing. Aap ek hi team se baat karte hain.",
+   "includes": "Soil test & site layout\nArchitectural naksha + 3D\nStructural design\nMap approval support\nCivil work (RCC, brick)\nElectrical & plumbing\nFlooring, paint, POP\nFinal cleaning & handover",
+   "icon": "house",
+   "image": "/img/seed/house-white.webp",
+   "banner": "/img/seed/modern-villa.webp",
+   "photos": "[\"/img/seed/site-work.webp\",\"/img/seed/blueprint.webp\",\"/img/seed/living-hall.webp\",\"/img/seed/kitchen.webp\"]",
+   "show_packages": 1,
+   "active": 1,
+   "sort": 0
+  },
+  {
+   "id": 2,
+   "slug": "commercial",
+   "title": "Commercial Construction",
+   "short": "Shops, showroom, offices aur complexes — time aur budget me.",
+   "description": "Dukaan, showroom, office ya poora complex — layout planning se lekar structure, services aur finishing tak. Kaam stage-wise timeline par chalta hai.",
+   "includes": "Site survey & soil test\nShop / office layout planning\nStructural design\nMap approval support\nRCC frame & brickwork\nElectrical & plumbing\nFront elevation & flooring\nFinal inspection & handover",
+   "icon": "building-2",
+   "image": "/img/seed/commercial-frame.webp",
+   "banner": "/img/seed/banner-commercial.webp",
+   "photos": "[\"/img/seed/commercial-frame.webp\",\"/img/seed/office-tower.webp\",\"/img/seed/site-work.webp\",\"/img/seed/blueprint.webp\"]",
+   "show_packages": 0,
+   "active": 1,
+   "sort": 1
+  },
+  {
+   "id": 3,
+   "slug": "renovation",
+   "title": "Renovation & Remodeling",
+   "short": "Purane ghar ko naya — kitchen, bathroom, flooring, extension.",
+   "description": "Purane ghar ya dukaan ko naya roop — kitchen, bathroom, flooring, extra kamra ya poori renovation. Pehle site dekhte hain, phir likhit estimate dete hain.",
+   "includes": "Site inspection & estimate\nKitchen remodeling\nBathroom renovation\nFlooring & tiles\nExtra room / floor extension\nElectrical & plumbing upgrade\nPaint, POP & false ceiling\nCleaning & handover",
+   "icon": "hammer",
+   "image": "/img/seed/kitchen.webp",
+   "banner": "/img/seed/banner-renovation.webp",
+   "photos": "[\"/img/seed/kitchen.webp\",\"/img/seed/living-room.webp\",\"/img/seed/living-hall.webp\",\"/img/seed/house-white.webp\"]",
+   "show_packages": 0,
+   "active": 1,
+   "sort": 2
+  },
+  {
+   "id": 4,
+   "slug": "architectural",
+   "title": "Architectural Solutions",
+   "short": "Naksha, 3D elevation, structure design aur approvals.",
+   "description": "Construction se pehle poori planning — aapke plot aur budget ke hisaab se naksha, 3D elevation, structure design aur approval me madad.",
+   "includes": "Plot measurement\n2D floor plan (naksha)\n3D elevation\nStructure design\nElectrical & plumbing drawings\nMap approval support\nMaterial quantity estimate\nSite guidance",
+   "icon": "drafting-compass",
+   "image": "/img/seed/architect.webp",
+   "banner": "/img/seed/banner-architecture.webp",
+   "photos": "[\"/img/seed/architect.webp\",\"/img/seed/blueprint.webp\",\"/img/seed/kathuria-residence.webp\",\"/img/seed/modern-villa.webp\"]",
+   "show_packages": 0,
+   "active": 1,
+   "sort": 3
+  }
+ ],
+ "packages": [
+  {
+   "id": 1,
+   "name": "Basic",
+   "rate": 1650,
+   "features": "M-sand + OPC 43 cement\nFe-500 TMT\nVitrified tiles ₹45/sq ft\nStandard sanitary",
+   "popular": 0,
+   "sort": 0
+  },
+  {
+   "id": 2,
+   "name": "Standard",
+   "rate": 1950,
+   "features": "OPC 53 cement\nFe-550D TMT\nTiles ₹65/sq ft + granite stairs\nISI branded sanitary & fittings",
+   "popular": 1,
+   "sort": 1
+  },
+  {
+   "id": 3,
+   "name": "Premium",
+   "rate": 2350,
+   "features": "Premium brand cement & TMT\nItalian / large-format tiles\nModular kitchen + false ceiling\nDesigner elevation & lighting",
+   "popular": 0,
+   "sort": 2
+  }
+ ],
+ "projects": [
+  {
+   "id": 1,
+   "slug": "kathuria-residence",
+   "name": "Kathuria Residence",
+   "type": "residential",
+   "location": "Sector 14, Hisar",
+   "floors": "G+1",
+   "built_up": "3,200 sq ft",
+   "package": "Standard",
+   "duration": "11 months",
+   "status": "completed",
+   "completed_on": "Oct 2026",
+   "description": "",
+   "timeline": "Foundation | Month 1–2\nStructure (RCC) | Month 3–6\nBrickwork & MEP | Month 6–8\nFinishing | Month 9–11",
+   "photos": "[\"/img/seed/kathuria-residence.webp\",\"/img/seed/living-room.webp\",\"/img/seed/kitchen.webp\",\"/img/seed/living-hall.webp\",\"/img/seed/site-work.webp\"]",
+   "show_home": 1,
+   "sort": 0
+  },
+  {
+   "id": 2,
+   "slug": "modern-villa",
+   "name": "Modern Villa",
+   "type": "residential",
+   "location": "Urban Estate II",
+   "floors": "G+2",
+   "built_up": "4,500 sq ft",
+   "package": "",
+   "duration": "",
+   "status": "completed",
+   "completed_on": "",
+   "description": "",
+   "timeline": "",
+   "photos": "[\"/img/seed/modern-villa.webp\"]",
+   "show_home": 1,
+   "sort": 1
+  },
+  {
+   "id": 3,
+   "slug": "commercial-complex",
+   "name": "Commercial Complex",
+   "type": "commercial",
+   "location": "Delhi Road",
+   "floors": "",
+   "built_up": "12 shops",
+   "package": "",
+   "duration": "",
+   "status": "ongoing",
+   "completed_on": "",
+   "description": "",
+   "timeline": "",
+   "photos": "[\"/img/seed/commercial-frame.webp\"]",
+   "show_home": 1,
+   "sort": 2
+  },
+  {
+   "id": 4,
+   "slug": "family-home",
+   "name": "Family Home",
+   "type": "residential",
+   "location": "Model Town",
+   "floors": "G+1",
+   "built_up": "2,400 sq ft",
+   "package": "",
+   "duration": "",
+   "status": "completed",
+   "completed_on": "",
+   "description": "",
+   "timeline": "",
+   "photos": "[\"/img/seed/house-white.webp\"]",
+   "show_home": 0,
+   "sort": 3
+  },
+  {
+   "id": 5,
+   "slug": "kitchen-remodel",
+   "name": "Kitchen Remodel",
+   "type": "renovation",
+   "location": "PLA",
+   "floors": "",
+   "built_up": "220 sq ft",
+   "package": "",
+   "duration": "",
+   "status": "completed",
+   "completed_on": "",
+   "description": "",
+   "timeline": "",
+   "photos": "[\"/img/seed/kitchen.webp\"]",
+   "show_home": 0,
+   "sort": 4
+  },
+  {
+   "id": 6,
+   "slug": "office-block",
+   "name": "Office Block",
+   "type": "commercial",
+   "location": "Rajgarh Road",
+   "floors": "G+3",
+   "built_up": "",
+   "package": "",
+   "duration": "",
+   "status": "ongoing",
+   "completed_on": "",
+   "description": "",
+   "timeline": "",
+   "photos": "[\"/img/seed/office-tower.webp\"]",
+   "show_home": 0,
+   "sort": 5
+  }
+ ],
+ "media": [
+  "/img/seed/hero.webp",
+  "/img/seed/kathuria-residence.webp",
+  "/img/seed/modern-villa.webp",
+  "/img/seed/house-white.webp",
+  "/img/seed/commercial-frame.webp",
+  "/img/seed/office-tower.webp",
+  "/img/seed/kitchen.webp",
+  "/img/seed/living-room.webp",
+  "/img/seed/living-hall.webp",
+  "/img/seed/architect.webp",
+  "/img/seed/blueprint.webp",
+  "/img/seed/site-work.webp",
+  "/img/seed/banner-commercial.webp",
+  "/img/seed/banner-renovation.webp",
+  "/img/seed/banner-architecture.webp"
+ ]
+}

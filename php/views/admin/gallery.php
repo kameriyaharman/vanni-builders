@@ -1,0 +1,4 @@
+<?php require __DIR__ . '/_top.php'; ?>
+<section class="box"><div class="picker-add" data-gallery-upload><label class="btn"><?= icon('upload') ?>Photos upload karein<input type="file" accept="image/*" multiple></label><span data-msg role="status"></span></div><p class="mute">Yahan ki photos projects, services aur banners me chun sakte hain. Jo photo website par lagi hai woh yahan se nahi hategi.</p></section>
+<div class="tiles small"><?php foreach ($media as $m) { ?><div class="box tile"><img src="<?= e($m['url']) ?>" alt="" loading="lazy"><div><?php if (count($m['used'])) { ?><p>Lagi hai: <?= e(implode(', ', $m['used'])) ?></p><?php } else { ?><form method="post" action="/admin/media/<?= e($m['id']) ?>/delete" data-confirm><?php require __DIR__ . '/_csrf.php'; ?><button class="btn sm danger"><?= icon('trash-2') ?>Hatayein</button></form><?php } ?></div></div><?php } ?></div>
+<?php require __DIR__ . '/_end.php'; ?>

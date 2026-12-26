@@ -4,9 +4,12 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
+const { spawn, execFileSync } = require('child_process');
 const sharp = require('sharp');
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vaani-'));
+// `SITE=php node --test` runs the same checks against the PHP version.
+const php = process.env.SITE === 'php';
 let app; let server; let base; let mock; let cookie; let csrf;
 const alerts = [];
 
@@ -25,11 +28,29 @@ before(async () => {
     DATA_DIR: dataDir, ADMIN_USERNAME: 'admin', ADMIN_PASSWORD: 'first-password', SITE_URL: '',
     WHATSAPP_TOKEN: 'tok', WHATSAPP_PHONE_ID: '55', WHATSAPP_TEMPLATE: 'lead', WHATSAPP_API_VERSION: 'v1', WHATSAPP_API_BASE: `http://localhost:${mock.address().port}`,
   });
+  if (php) {
+    const link = execFileSync('php', ['php/cli/setup-link.php'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).trim();
+    const port = 30000 + (process.pid % 20000);
+    server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', 'php/public', 'php/public/index.php'], {
+      cwd: path.join(__dirname, '..'), stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, TRUST_REAL_IP: '1', PHP_CLI_SERVER_WORKERS: '4' },
+    });
+    base = `http://127.0.0.1:${port}`;
+    for (let i = 0; i < 50; i += 1) {
+      try { await fetch(`${base}/healthz`); break; } catch { await new Promise((r) => { setTimeout(r, 100); }); }
+    }
+    const { searchParams } = new URL(link);
+    const setup = (data) => post('/admin/setup', { code: searchParams.get('code'), username: 'admin', ...data });
+    assert.equal((await post('/admin/setup', { code: 'wrong', username: 'x', password: 'first-password', confirm: 'first-password' })).status, 404);
+    assert.equal((await setup({ password: 'short', confirm: 'short' })).status, 422);
+    assert.equal((await setup({ password: 'first-password', confirm: 'first-password' })).status, 303);
+    assert.equal((await setup({ password: 'other-password', confirm: 'other-password' })).status, 404);
+    return;
+  }
   app = require('../server');
   await new Promise((r) => { server = app.listen(0, r); });
   base = `http://localhost:${server.address().port}`;
 });
-after(() => { server.close(); server.closeAllConnections(); mock.close(); mock.closeAllConnections(); fs.rmSync(dataDir, { recursive: true, force: true }); });
+after(() => { if (php) server.kill(); else { server.close(); server.closeAllConnections(); } mock.close(); mock.closeAllConnections(); fs.rmSync(dataDir, { recursive: true, force: true }); });
 
 test('public pages open', async () => {
   for (const url of ['/', '/about', '/services', '/services/residential', '/services/architectural', '/projects', '/projects/modern-villa', '/cost-calculator', '/contact', '/sitemap.xml', '/healthz']) {

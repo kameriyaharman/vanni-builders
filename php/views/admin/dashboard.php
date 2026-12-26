@@ -1,0 +1,12 @@
+<?php require __DIR__ . '/_top.php'; ?>
+<div class="kpis"><div class="box"><span>Enquiries (<?= e($month) ?>)</span><b><?= e($total) ?></b><small>+<?= e($week) ?> pichhle 7 din me</small></div><div class="box"><span>Site visits</span><b class="blue"><?= $counts['visit'] ?? 0 ?></b></div><div class="box"><span>Quotes sent</span><b class="purple"><?= $counts['quote'] ?? 0 ?></b></div><div class="box"><span>Won</span><b class="green"><?= $counts['won'] ?? 0 ?></b><small><?= e(inrShort($wonValue)) ?> value</small></div></div>
+<div class="cols"><div>
+  <section class="box"><div class="row"><h2><?= icon('inbox') ?>Website enquiries</h2><a class="btn sm line" href="/admin/enquiries">Sab dekhein</a></div>
+  <?php if (count($recent)) { ?><?php $rows = $recent; require __DIR__ . '/_rows.php'; ?><?php } else { ?><p class="mute">Abhi koi enquiry nahi aayi. Website ke form ya calculator se aane par yahan dikhegi.</p><?php } ?></section>
+  <?php if (count($due)) { ?><section class="box"><h2><?= icon('calendar') ?>Follow-up baaki</h2><ul class="due"><?php foreach ($due as $e) { ?><li><a href="/admin/enquiries/<?= e($e['id']) ?>"><b><?= e($e['name']) ?></b> · <?= e($e['mobile']) ?></a><span class="<?= e($e['follow_up'] < $today ? 'late' : '') ?>"><?= e(fdate($e['follow_up'])) ?></span></li><?php } ?></ul></section><?php } ?>
+</div><div>
+  <section class="box"><div class="row"><h2><?= icon('construction') ?>Projects</h2><a class="btn sm" href="/admin/projects/new"><?= icon('plus') ?>Naya project</a></div><ul class="due"><?php foreach ($projects as $p) { ?><li><a href="/admin/projects/<?= e($p['id']) ?>"><b><?= e($p['name']) ?></b></a><span><?= e(PROJECT_STATUS[$p['status']]) ?></span></li><?php } ?></ul></section>
+  <section class="box"><h2><?= icon('calculator') ?>Calculator rates</h2><form method="post" action="/admin/rates"><?php require __DIR__ . '/_csrf.php'; ?><input type="hidden" name="from" value="dashboard">
+  <?php foreach ($packages as $i => $p) { ?><label class="inline"><span><?= e($p['name']) ?></span><input type="hidden" name="packages[<?= e($i) ?>][id]" value="<?= e($p['id']) ?>"><input type="hidden" name="packages[<?= e($i) ?>][name]" value="<?= e($p['name']) ?>"><span>₹</span><input type="number" min="1" name="packages[<?= e($i) ?>][rate]" value="<?= e($p['rate']) ?>" required><span>/ sq ft</span></label><?php } ?><button class="btn">Save</button></form></section>
+</div></div>
+<?php require __DIR__ . '/_end.php'; ?>
